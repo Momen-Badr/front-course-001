@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions in JavaScript</title>
+</head>
+
+<body>
+    <script>
+        'use strict';
+
+        const calculateDiscount = function (price) {
+            return price - price * 0.10;
+        }
+        console.log(calculateDiscount(1000));
+
+        const calculateTax = function (price) {
+            return price * 1.14;
+        }
+        console.log(calculateTax(500));
+
+        const calculateAverage = function (x, y, z) {
+            const sum = x + y + z;
+            return sum / 3;
+        }
+        console.log(calculateAverage(80, 90, 100));
+
+        const convertToHours = function (num) {
+            const hours = Math.floor(num / 60);
+            const min = num % 60;
+            return `${hours} hours and ${min} minutes`;
+        }
+        console.log(convertToHours(150));
+
+
+        const calculateSalary=function(salary){
+
+           const bonus=salary*0.15;
+           const deduction=salary*0.05;
+           const salaryWithBonus=salary+bonus;
+
+            return salaryWithBonus-deduction;
+        }
+        console.log(calculateSalary(10000));
+
+
+
+          const  calculatePerimeter=function(width,height){
+            const totalWidth=width*2;
+            const totalHeight=height*2;
+            return totalHeight+totalWidth;
+          }
+          console.log(calculatePerimeter(10,5));
+
+
+        const formatFullName=function(firstName,lastName){
+            const trimmed1=firstName.trim();
+            const trimmed2=lastName.trim();
+
+            const upper1=trimmed1.toUpperCase();
+            const upper2=trimmed2.toUpperCase();
+            return `${upper1} ${upper2}`;
+        }
+        console.log(formatFullName("  john  ", "  doe  "))
+
+
+        const convertTemperature = function (temp) {
+            return (temp * 9) / 5 + 32;
+        }
+        console.log(convertTemperature(25));
+
+
+        const generateProductCode = function (pName, pId) {
+            const productName = pName.trim().toUpperCase();
+            const last = productName.replaceAll(" ", "-");
+            return `${last}-${pId}`;
+        }
+        console.log(generateProductCode("  gaming mouse  ", 105));
+    </script>
+</body>
+
+</html>
