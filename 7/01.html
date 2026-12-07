@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Arrays</title>
+</head>
+
+<body>
+    <div class="flex items-center justify-center p-4">
+        <img src="" alt="" id="mobileImage" class="w-1/2 h-auto">
+    </div>
+
+    <div>
+        <label class="border border-slate bg-slate-200 p-2">choose mobile:</label>
+        <select name="" id="mobile" onchange="changeImage()" class="border border-slate bg-white p-2"></select>
+    </div>
+    <script>
+
+        const mobiles = [
+            "huawei", "iPhone", "tecno", "oppo", "realme", "infinix", "poco", "lg"
+        ];
+        const mobileImage = document.getElementById("mobileImage");
+        document.getElementById("mobile").innerHTML = mobiles.map(mobile =>
+            `<option value="${mobile}">${mobile}</option>`);
+        mobileImage.src = `public/mobiles/${mobiles[0]}.jpg`;
+
+        function changeImage() {
+            const mobile = document.getElementById("mobile").value;
+
+            document.getElementById("mobileImage").src =
+                `public/mobiles/${mobile}.jpg`;
+        }
+        // // List all singled named countries
+        // const countries = [
+        //     "Egypt", "Palestine", "Saudi Arabia", "United Arab Emirates",
+        //     "Jordan", "Morocco", "Algeria", "Tunisia", "Libya", "Sudan",
+        //     "Turkey", "Malaysia", "Indonesia", "Japan", "China",
+        //     "South Korea", "Germany", "France", "Italy", "Brazil",
+        //     "Argentina", "Spain", "Portugal", "India", "Pakistan"
+        // ];
+
+        // const singleNamedCountries = countries.filter(country => !country.includes(" "));
+        // console.log("Single named countries:", singleNamedCountries);
+        // document.getElementById("country").innerHTML = singleNamedCountries.map(country => `<option value="${country}">${country}</option>`).join("");
+
+        // // Get a list of short named books (less than 20 characters)
+        // const books = [
+        //     "The Alchemist", "Animal Farm", "1984", "The Little Prince",
+        //     "The Hobbit", "The Old Man and the Sea", "Treasure Island",
+        //     "Robinson Crusoe", "The Secret Garden", "Oliver Twist",
+        //     "Great Expectations", "Jane Eyre", "Wuthering Heights",
+        //     "The Call of the Wild", "Around the World in 80 Days",
+        //     "Journey to the Center of the Earth", "Frankenstein",
+        //     "Dracula", "The Jungle Book", "Alice's Adventures in Wonderland"
+        // ];
+
+        // const shortNamedBooks = books.filter(book => book.length < 20);
+        // console.log("Short named books:", shortNamedBooks);
+    </script>
+</body>
+
+</html>
